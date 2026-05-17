@@ -1,0 +1,124 @@
+/* SnapText Pro — Content Script Styles */
+/* Area Selection Overlay & Visual Feedback */
+
+/* Full-screen overlay */
+#snaptext-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2147483647;
+  cursor: crosshair;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(1px);
+  transition: opacity 0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#snaptext-overlay.snaptext-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Selection rectangle */
+#snaptext-selection {
+  position: fixed;
+  border: 2px dashed #a855f7;
+  background: rgba(168, 85, 247, 0.08);
+  z-index: 2147483647;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+  transition: none;
+  pointer-events: none;
+}
+
+#snaptext-selection::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid rgba(168, 85, 247, 0.5);
+  border-radius: 2px;
+  animation: snaptext-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes snaptext-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Dimension tooltip */
+#snaptext-dimensions {
+  position: fixed;
+  z-index: 2147483647;
+  background: linear-gradient(135deg, #6C5CE7, #a855f7);
+  color: #fff;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 12px rgba(108, 92, 231, 0.4);
+  letter-spacing: 0.3px;
+}
+
+/* Instruction tooltip */
+#snaptext-instruction {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  background: linear-gradient(135deg, rgba(30, 30, 46, 0.95), rgba(45, 45, 65, 0.95));
+  color: #fff;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 24px;
+  border-radius: 12px;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(168, 85, 247, 0.3);
+  animation: snaptext-slideDown 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#snaptext-instruction .snaptext-kbd {
+  background: rgba(168, 85, 247, 0.3);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+}
+
+@keyframes snaptext-slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Corner handles on selection */
+#snaptext-selection .snaptext-handle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #a855f7;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+#snaptext-selection .snaptext-handle-tl { top: -5px; left: -5px; }
+#snaptext-selection .snaptext-handle-tr { top: -5px; right: -5px; }
+#snaptext-selection .snaptext-handle-bl { bottom: -5px; left: -5px; }
+#snaptext-selection .snaptext-handle-br { bottom: -5px; right: -5px; }

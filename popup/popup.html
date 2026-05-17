@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapText Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- ═══════ HEADER ═══════ -->
+  <header id="app-header">
+    <div class="header-left">
+      <div class="logo-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="2" width="20" height="20" rx="4" stroke="url(#grad)" stroke-width="2"/>
+          <path d="M7 8h10M7 12h7M7 16h10" stroke="url(#grad)" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="18" cy="18" r="4" fill="url(#grad)" stroke="#1a1a2e" stroke-width="1.5"/>
+          <path d="M17 18l1 1 2-2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="grad" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#a855f7"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div>
+        <h1 class="app-title">SnapText Pro</h1>
+        <p class="app-subtitle">Screenshot → Text (OCR)</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <button id="btn-theme-toggle" class="icon-btn" title="Toggle Light/Dark Theme">
+        <svg id="theme-icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="btn-history" class="icon-btn" title="History">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </button>
+      <button id="btn-settings" class="icon-btn" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════ STATS BAR ═══════ -->
+  <div id="stats-bar">
+    <div class="stat"><span class="stat-num" id="stat-scans">0</span><span class="stat-label">Scans</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num" id="stat-chars">0</span><span class="stat-label">Characters</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num" id="stat-words">0</span><span class="stat-label">Words</span></div>
+  </div>
+
+  <!-- ═══════ CAPTURE SECTION ═══════ -->
+  <section id="capture-section">
+    <div class="capture-grid">
+      <button id="btn-full-tab" class="capture-btn">
+        <div class="capture-icon">📸</div>
+        <span>Full Tab</span>
+      </button>
+      <button id="btn-area-select" class="capture-btn">
+        <div class="capture-icon">✂️</div>
+        <span>Select Area</span>
+      </button>
+      <button id="btn-paste-image" class="capture-btn">
+        <div class="capture-icon">📋</div>
+        <span>Paste Image</span>
+      </button>
+      <button id="btn-upload-image" class="capture-btn">
+        <div class="capture-icon">📁</div>
+        <span>Upload File</span>
+      </button>
+    </div>
+    <input type="file" id="file-input" accept="image/*,application/pdf" hidden>
+
+    <!-- Language selector -->
+    <div class="lang-row">
+      <label for="lang-select">🌐 Language:</label>
+      <select id="lang-select"></select>
+    </div>
+  </section>
+
+  <!-- ═══════ PREVIEW SECTION ═══════ -->
+  <section id="preview-section" class="hidden">
+    <div class="section-header">
+      <h2>📷 Preview</h2>
+      <div style="display:flex; gap:8px;">
+        <button id="btn-mask-toggle" class="text-btn" style="color:var(--accent-orange); border:1px solid rgba(255,159,67,0.3); padding:4px 8px; border-radius:6px; font-size:11px;">✏️ Mask</button>
+        <button id="btn-clear-preview" class="text-btn">Clear</button>
+      </div>
+    </div>
+    <div id="preview-container" style="position:relative; display:inline-block; overflow:hidden; width:100%;">
+      <img id="preview-image" alt="Screenshot preview" style="display:block; max-width:100%; height:auto;">
+      <canvas id="mask-canvas" class="hidden" style="position:absolute; top:0; left:0; width:100%; height:100%; cursor:crosshair;"></canvas>
+    </div>
+    <button id="btn-run-ocr" class="primary-btn">
+      <span class="btn-icon">⚡</span>
+      <span>Extract Text</span>
+    </button>
+  </section>
+
+  <!-- ═══════ PROGRESS SECTION ═══════ -->
+  <div id="progress-section" class="panel hidden">
+    <div class="progress-container">
+      <div class="progress-spinner"></div>
+      <p id="progress-text">Loading OCR engine...</p>
+      <div class="progress-bar-bg">
+        <div id="progress-bar" class="progress-bar-fill" style="width: 25%"></div>
+      </div>
+      <p id="progress-percent">25%</p>
+    </div>
+    <div style="margin-top: 15px; text-align: center;">
+      <span id="btn-toggle-debug" style="font-size: 10px; color: var(--text-tertiary); cursor: pointer; text-decoration: underline; user-select: none;">Show developer logs</span>
+    </div>
+    <div id="debug-log" class="hidden" style="margin-top:15px; padding:10px; background:#1e1e2e; border:1px solid rgba(168, 85, 247, 0.1); border-radius:8px; font-family:monospace; font-size:10px; color:#a855f7; height:100px; overflow-y:auto; text-align:left; word-break:break-all;">
+      -- DEVELOPER DEBUG LOG --<br>
+    </div>
+  </div>
+
+  <!-- ═══════ RESULT SECTION ═══════ -->
+  <section id="result-section" class="hidden">
+    <div class="section-header">
+      <h2>📝 Extracted Text</h2>
+      <div class="confidence-badge" id="confidence-badge">
+        <span class="conf-dot"></span>
+        <span id="confidence-text">95%</span>
+      </div>
+    </div>
+
+    <!-- 🔗 QR/Barcode Detected Banner -->
+    <div id="qr-detected-banner" class="hidden" style="margin-bottom:12px; padding:10px 12px; background:rgba(0, 242, 254, 0.1); border:1px dashed var(--accent); border-radius:8px; display:flex; justify-content:space-between; align-items:center; font-size:11px;">
+      <div style="display:flex; align-items:center; gap:6px; color:var(--accent);">
+        <span>🔗</span>
+        <strong style="color:#ffffff;">QR Code:</strong>
+        <span id="qr-detected-value" style="font-family:monospace; font-weight:bold; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button id="btn-qr-copy" class="text-btn" style="color:var(--accent); font-weight:700;">Copy</button>
+        <button id="btn-qr-open" class="text-btn" style="color:var(--success); font-weight:700;">Open</button>
+      </div>
+    </div>
+
+    <div id="result-meta">
+      <span id="result-chars">0 chars</span>
+      <span class="meta-sep">·</span>
+      <span id="result-words">0 words</span>
+      <span class="meta-sep">·</span>
+      <span id="result-lines">0 lines</span>
+    </div>
+
+    <div id="result-container">
+      <textarea id="result-text" readonly></textarea>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="action-grid">
+      <button id="btn-copy" class="action-btn primary">
+        <span>📋</span> Copy
+      </button>
+      <button id="btn-speak" class="action-btn" style="color:var(--accent-orange); border-color:rgba(255,159,67,0.35);">
+        <span id="speak-icon">🔊</span> Listen
+      </button>
+      <button id="btn-ai-cleanup" class="action-btn ai">
+        <span>🤖</span> AI Enhancer
+      </button>
+      <button id="btn-chatgpt" class="action-btn chatgpt">
+        <span>🧠</span> ChatGPT
+      </button>
+      <button id="btn-gemini" class="action-btn gemini">
+        <span>✨</span> Gemini
+      </button>
+      <button id="btn-export" class="action-btn">
+        <span>💾</span> Export
+      </button>
+      <button id="btn-new-scan" class="action-btn">
+        <span>🔄</span> New Scan
+      </button>
+    </div>
+
+    <!-- 🌍 Quick Translate Panel -->
+    <div id="translate-quick-panel" style="margin-bottom:12px; padding:10px; background:rgba(255,159,67,0.06); border:1px solid rgba(255,159,67,0.18); border-radius:10px; text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" id="translate-header">
+        <span style="font-weight:700; font-size:12px; color:var(--accent-orange); display:flex; align-items:center; gap:6px;">🌍 Quick Translate</span>
+        <span id="translate-chevron" style="font-size:10px; color:var(--text-tertiary);">▼</span>
+      </div>
+      <div id="translate-body" class="hidden" style="margin-top:10px; border-top:1px dashed rgba(255,159,67,0.15); padding-top:8px;">
+        <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+          <select id="select-translate-target" style="flex:1; padding:6px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:6px; color:var(--text-primary); font-size:11px; outline:none;">
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="ja">Japanese</option>
+            <option value="zh">Chinese</option>
+            <option value="hi">Hindi</option>
+            <option value="ar">Arabic</option>
+            <option value="it">Italian</option>
+            <option value="pt">Portuguese</option>
+            <option value="ru">Russian</option>
+          </select>
+          <button id="btn-run-translate" class="text-btn" style="background:rgba(255,159,67,0.18); color:var(--accent-orange); border:1px solid rgba(255,159,67,0.3); padding:6px 12px; border-radius:6px; font-weight:bold; font-size:11px;">Translate</button>
+        </div>
+        <textarea id="translate-result-text" readonly placeholder="Translated text will appear here..." style="width:100%; min-height:60px; max-height:120px; padding:8px; background:var(--bg-tertiary); border:1px solid var(--border); border-radius:6px; color:var(--text-primary); font-size:11px; line-height:1.5; resize:none; outline:none;"></textarea>
+      </div>
+    </div>
+
+    <!-- 💬 Ask AI Chat Assistant -->
+    <div id="chat-quick-panel" style="margin-bottom:12px; padding:10px; background:rgba(168,85,247,0.06); border:1px solid rgba(168,85,247,0.18); border-radius:10px; text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" id="chat-header">
+        <span style="font-weight:700; font-size:12px; color:var(--accent-violet); display:flex; align-items:center; gap:6px;">💬 Ask AI about Screenshot</span>
+        <span id="chat-chevron" style="font-size:10px; color:var(--text-tertiary);">▼</span>
+      </div>
+      <div id="chat-body" class="hidden" style="margin-top:10px; border-top:1px dashed rgba(168,85,247,0.15); padding-top:8px;">
+        <div id="chat-history" style="max-height:150px; overflow-y:auto; margin-bottom:8px; padding:6px; background:var(--bg-tertiary); border-radius:6px; font-size:11px; line-height:1.5; display:flex; flex-direction:column; gap:6px;">
+          <div style="color:var(--text-secondary); font-style:italic;">Ask me to explain, translate, debug, or solve captured content!</div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="text" id="chat-input" placeholder="Type a question..." style="flex:1; padding:6px 10px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:6px; color:var(--text-primary); font-size:11px; outline:none;">
+          <button id="btn-chat-send" class="text-btn" style="background:rgba(168,85,247,0.18); color:var(--accent-violet); border:1px solid rgba(168,85,247,0.3); padding:6px 12px; border-radius:6px; font-weight:bold; font-size:11px;">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Cleanup Panel -->
+    <div id="ai-panel" class="hidden">
+      <div class="section-header">
+        <h3>🤖 AI Enhancement</h3>
+        <button id="btn-close-ai" class="text-btn">✕</button>
+      </div>
+      <div id="ai-modes"></div>
+      <div id="ai-translate-lang" class="hidden">
+        <label>Translate to:</label>
+        <select id="ai-translate-select">
+          <option value="English">English</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Spanish">Spanish</option>
+          <option value="French">French</option>
+          <option value="German">German</option>
+          <option value="Chinese">Chinese</option>
+          <option value="Japanese">Japanese</option>
+          <option value="Korean">Korean</option>
+          <option value="Arabic">Arabic</option>
+          <option value="Portuguese">Portuguese</option>
+        </select>
+      </div>
+      <div id="ai-progress" class="hidden">
+        <div class="spinner small"></div>
+        <span>AI is processing...</span>
+      </div>
+      <div id="ai-result" class="hidden">
+        <textarea id="ai-result-text" readonly></textarea>
+        <div class="ai-result-actions">
+          <button id="btn-ai-apply" class="primary-btn small">✅ Apply</button>
+          <button id="btn-ai-copy" class="text-btn">📋 Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Export Panel -->
+    <div id="export-panel" class="hidden">
+      <div class="section-header">
+        <h3>💾 Export As</h3>
+        <button id="btn-close-export" class="text-btn">✕</button>
+      </div>
+      <div class="export-grid">
+        <button class="export-btn" data-format="txt">📄 TXT</button>
+        <button class="export-btn" data-format="json">📋 JSON</button>
+        <button class="export-btn" data-format="csv">📊 CSV</button>
+        <button class="export-btn" data-format="md">📝 Markdown</button>
+        <button class="export-btn" data-format="html">🌐 HTML</button>
+        <button class="export-btn" data-format="notion">📓 Notion</button>
+        <button class="export-btn" data-format="obsidian">🌌 Obsidian</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ HISTORY PANEL ═══════ -->
+  <section id="history-section" class="hidden">
+    <div class="section-header">
+      <h2>📜 History</h2>
+      <div class="header-actions">
+        <button id="btn-clear-history" class="text-btn danger">Clear All</button>
+        <button id="btn-close-history" class="text-btn">✕</button>
+      </div>
+    </div>
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="history-search" placeholder="Search history...">
+    </div>
+    <div id="history-list"></div>
+    <div id="history-empty" class="empty-state hidden">
+      <span>📭</span>
+      <p>No scans yet</p>
+    </div>
+  </section>
+
+  <!-- ═══════ SETTINGS PANEL ═══════ -->
+  <section id="settings-section" class="hidden">
+    <div class="section-header">
+      <h2>⚙️ Settings</h2>
+      <button id="btn-close-settings" class="text-btn">✕</button>
+    </div>
+    <div class="settings-list">
+      <div class="setting-item">
+        <div><span class="setting-label">Default Language</span></div>
+        <select id="setting-lang"></select>
+      </div>
+      <div class="setting-item">
+        <div><span class="setting-label">Auto-copy to clipboard</span><p class="setting-desc">Automatically copy text after OCR</p></div>
+        <label class="toggle"><input type="checkbox" id="setting-autoclip"><span class="slider"></span></label>
+      </div>
+      <div class="setting-item">
+        <div><span class="setting-label">Show confidence score</span><p class="setting-desc">Display OCR accuracy percentage</p></div>
+        <label class="toggle"><input type="checkbox" id="setting-confidence"><span class="slider"></span></label>
+      </div>
+      <div class="setting-item">
+        <div><span class="setting-label">AI Auto-cleanup</span><p class="setting-desc">Automatically enhance text with AI</p></div>
+        <label class="toggle"><input type="checkbox" id="setting-aicleanup"><span class="slider"></span></label>
+      </div>
+      <div class="setting-item">
+        <div><span class="setting-label">History limit</span><p class="setting-desc">Max items in history</p></div>
+        <select id="setting-history-limit">
+          <option value="10">10</option>
+          <option value="25">25</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+      </div>
+      <div class="setting-item">
+        <div><span class="setting-label">☁️ Cloud Sync Status</span><p class="setting-desc">Keep your history synchronized</p></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="display:inline-block; width:8px; height:8px; background:#10b981; border-radius:50%; box-shadow:0 0 8px #10b981;"></span>
+          <span style="font-weight:700; color:#10b981; font-size:11px;">PRO ACTIVE</span>
+        </div>
+      </div>
+      <div class="setting-item" style="flex-direction:column; align-items:stretch; gap:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div><span class="setting-label">🔌 Developer API Access</span><p class="setting-desc">Integrate SnapText OCR into your apps</p></div>
+          <button id="btn-generate-api" class="text-btn" style="color:#a855f7; border:1px solid rgba(168, 85, 247, 0.3); padding:4px 8px; border-radius:6px;">🔑 Generate Key</button>
+        </div>
+        <div id="api-key-container" class="hidden" style="margin-top:5px; padding:10px; background:#0f0f1a; border:1px solid rgba(168, 85, 247, 0.2); border-radius:8px; font-family:monospace; font-size:10px; text-align:left;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:5px; color:#9090b0;">
+            <span>API Key:</span>
+            <span id="api-key-val" style="color:#f0f0f5; font-weight:bold;">STP_live_e384b2c9a105d4f7</span>
+          </div>
+          <div id="api-key-curl" style="color:#606080; border-top:1px solid rgba(168, 85, 247, 0.1); padding-top:5px; font-size:9px; white-space:pre-wrap; word-break:break-all;">curl -X POST "https://api.snaptext.pro/v1/ocr" \
+  -H "Authorization: Bearer STP_live_..." \
+  -F "image=@screenshot.png"</div>
+        </div>
+      </div>
+      <div class="setting-item">
+        <div><span class="setting-label">Export Data</span><p class="setting-desc">Download all your data</p></div>
+        <button id="btn-export-data" class="text-btn">📦 Export</button>
+      </div>
+    </div>
+    <div class="settings-footer">
+      <p>SnapText Pro v1.1.0</p>
+      <p>100% On-Device · Cloud Sync Active · Enterprise API</p>
+    </div>
+  </section>
+
+  <!-- ═══════ TOAST ═══════ -->
+  <div id="toast" class="hidden">
+    <span id="toast-icon"></span>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../lib/tesseract.min.js"></script>
+  <script src="../utils/ocr-engine.js"></script>
+  <script src="../utils/storage.js"></script>
+  <script src="../utils/export.js"></script>
+  <script src="../utils/ai-cleanup.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

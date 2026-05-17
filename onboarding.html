@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to SnapText Pro!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0f0f1a;
+      color: #f0f0f5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: radial-gradient(ellipse at top, rgba(168,85,247,0.15) 0%, transparent 60%);
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(168,85,247,0.15);
+      border: 1px solid rgba(168,85,247,0.3);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #a855f7;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #a855f7, #6C5CE7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #9090b0;
+      max-width: 600px;
+      margin: 0 auto 30px;
+      line-height: 1.6;
+    }
+    .container { max-width: 800px; margin: 0 auto; padding: 0 24px 60px; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .feature {
+      padding: 24px;
+      background: rgba(30,30,50,0.7);
+      border: 1px solid rgba(168,85,247,0.15);
+      border-radius: 16px;
+      transition: all 0.3s ease;
+    }
+    .feature:hover {
+      border-color: rgba(168,85,247,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(168,85,247,0.15);
+    }
+    .feature-icon { font-size: 32px; margin-bottom: 12px; }
+    .feature h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .feature p { font-size: 13px; color: #9090b0; line-height: 1.5; }
+    .shortcuts {
+      background: rgba(30,30,50,0.7);
+      border: 1px solid rgba(168,85,247,0.15);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+    .shortcuts h2 { font-size: 18px; margin-bottom: 16px; }
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .shortcut-row:last-child { border: none; }
+    kbd {
+      background: rgba(168,85,247,0.2);
+      border: 1px solid rgba(168,85,247,0.4);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: 'Inter', monospace;
+    }
+    .cta-section { text-align: center; padding: 40px 0; }
+    .cta-btn {
+      display: inline-block;
+      padding: 16px 48px;
+      background: linear-gradient(135deg, #a855f7, #6C5CE7);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 4px 24px rgba(168,85,247,0.4);
+    }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(168,85,247,0.5); }
+    .privacy-note {
+      text-align: center;
+      padding: 24px;
+      color: #606080;
+      font-size: 12px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      margin-top: 40px;
+    }
+    .privacy-note a { color: #a855f7; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <span class="hero-badge">✨ Successfully Installed</span>
+    <h1>SnapText Pro</h1>
+    <p>Extract text from any screenshot, image, or screen region instantly. Powered by AI with 100% on-device privacy.</p>
+  </div>
+
+  <div class="container">
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">📸</div>
+        <h3>Screenshot to Text</h3>
+        <p>Capture any part of your screen and instantly extract all text with high accuracy.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Enhancement</h3>
+        <p>Free AI-powered text cleanup, formatting, summarization, and translation.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <h3>100% Private</h3>
+        <p>All OCR processing happens on your device. Your images never leave your browser.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌐</div>
+        <h3>50+ Languages</h3>
+        <p>Extract text in English, Hindi, Spanish, Chinese, Arabic, and 45+ more languages.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <h3>Table Detection</h3>
+        <p>Automatically detect tables and export them as CSV or Markdown format.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💾</div>
+        <h3>Multiple Exports</h3>
+        <p>Export as TXT, JSON, CSV, Markdown, or HTML with one click.</p>
+      </div>
+    </div>
+
+    <div class="shortcuts">
+      <h2>⌨️ Keyboard Shortcuts</h2>
+      <div class="shortcut-row">
+        <span>Capture full tab</span>
+        <kbd>Ctrl + Shift + O</kbd>
+      </div>
+      <div class="shortcut-row">
+        <span>Select area</span>
+        <kbd>Ctrl + Shift + S</kbd>
+      </div>
+      <div class="shortcut-row">
+        <span>Right-click any page</span>
+        <kbd>Context Menu → Extract Text</kbd>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <p style="color:#9090b0;margin-bottom:16px;">Click the extension icon in your toolbar to get started!</p>
+      <a class="cta-btn" href="#" id="btn-start">🚀 Start Using SnapText Pro</a>
+    </div>
+
+    <div class="privacy-note">
+      <p>🔒 Your privacy matters. SnapText Pro processes everything on-device.</p>
+      <p>No data is collected, stored, or sent to any server. <a href="privacy-policy.html">Privacy Policy</a></p>
+    </div>
+  </div>
+  <script src="onboarding.js"></script>
+</body>
+</html>
